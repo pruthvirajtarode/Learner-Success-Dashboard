@@ -583,12 +583,14 @@ function resetFilters(){
 }
 
 async function fetchLiveRows(){
+
+  // Use Vercel serverless proxy to bypass SharePoint CORS
   const url = normalizeSharePointDownloadUrl(LIVE_SHEET_URL);
-  const response = await fetch(url,{
-    cache:"no-store",
-    mode:"cors",
-    credentials:"include",
-    redirect:"follow"
+  const proxyUrl = `/api/sharepoint-proxy?url=${encodeURIComponent(url)}`;
+  const response = await fetch(proxyUrl, {
+    cache: "no-store",
+    mode: "cors",
+    redirect: "follow"
   });
 
   const finalUrl = (response.url || "").toLowerCase();
