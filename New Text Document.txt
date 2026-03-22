@@ -1,0 +1,48 @@
+Yes, you can share this index.html file with the client. As long as the SharePoint Excel link (LIVE_SHEET_URL) is set correctly and the client has access to the Excel file, any new data added to the Excel sheet will be reflected directly and automatically in the dashboard—no manual upload is needed.
+
+Just remind the client:
+
+They must be signed in to SharePoint in the same browser session as the dashboard.
+The Excel file permissions must allow their account to access it.
+The dashboard should be opened from a secure (non-localhost) environment for live updates to work due to browser security (CORS) restrictions.
+Once these conditions are met, the dashboard will always show the latest data from the Excel file. You are ready to share the file!
+
+GPT-4.1 • 0x
+
+
+Correct—if the client wants to see live updates from the SharePoint Excel sheet in the dashboard, they must:
+
+Be logged into their own Microsoft/SharePoint account (not your Gmail or Microsoft account) in the same browser session where they open the dashboard.
+Have access to the Excel file on SharePoint (the file owner must share the file with their Microsoft account, not Gmail).
+Gmail login is not sufficient for SharePoint/OneDrive files. The client must use their Microsoft account (the one with access to the Excel sheet) to log in to SharePoint.
+
+Steps for the client:
+
+Make sure the Excel file is shared with their Microsoft account.
+Log in to SharePoint/OneDrive with their Microsoft account in the browser.
+Open the dashboard in the same browser session (not incognito or a different profile).
+The dashboard will then fetch and display the latest data from the Excel file.
+If the client does not have a Microsoft account or access to the file, they will not see live updates. Make sure the file is shared with the correct account!
+
+GPT-4.1 • 0x
+
+
+"Live fetch blocked on localhost (SharePoint CORS/auth cookies). Use Import Excel File, or deploy over HTTPS / use backend API."
+
+Why is this happening?
+Browsers block cross-origin requests (CORS) from localhost to SharePoint/OneDrive for security reasons.
+SharePoint requires authentication cookies, which are not sent from localhost due to browser security policies.
+How to fix it:
+Deploy the dashboard to a real HTTPS server (not localhost).
+
+You can use services like Vercel, Netlify, GitHub Pages, or any web hosting with HTTPS.
+Once deployed, open the dashboard from the HTTPS URL, log in to SharePoint in the same browser, and the data will load live.
+Alternative for local testing:
+
+Use the "Import Excel File" button to manually upload the Excel file if you must test on localhost (but this is not live/automatic).
+Summary
+The code is correct, but browser security blocks live SharePoint fetches from localhost.
+Deploy your dashboard to a secure HTTPS site for live data to work.
+Let me know if you want step-by-step instructions to deploy your dashboard online!
+
+GPT-4.1 • 0x
